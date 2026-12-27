@@ -1,0 +1,21 @@
+method,representation,classifier,split,accuracy,balanced_accuracy,macro_f1,fit_seconds,predict_seconds,predict_ms_per_record,feature_seconds_fulltrain,n_features,n_params,seed_accuracy_mean,seed_accuracy_std,note
+v63reg__extra_trees,R1_v63_regional,extra_trees,test,0.97,0.97,0.969939555209379,0.84,0.096,0.32,22.75,135.0,,,,
+v63reg__mlp,R1_v63_regional,mlp,test,0.9666666666666667,0.9666666666666666,0.966741761258875,0.791,0.001,0.005,22.75,135.0,,,,
+v63reg__logistic_regression,R1_v63_regional,logistic_regression,test,0.9533333333333334,0.9533333333333334,0.9536650721827191,0.112,0.001,0.003,22.75,135.0,,,,
+v63reg__knn_distance,R1_v63_regional,knn_distance,test,0.9533333333333334,0.9533333333333334,0.9527807290112884,0.003,0.031,0.104,22.75,135.0,,,,
+v63reg__random_forest,R1_v63_regional,random_forest,test,0.9466666666666667,0.9466666666666665,0.9467715190961874,1.058,0.107,0.356,22.75,135.0,,,,
+v63reg__rbf_svm,R1_v63_regional,rbf_svm,test,0.9466666666666667,0.9466666666666667,0.9467595114641381,0.033,0.02,0.065,22.75,135.0,,,,
+v63reg__hist_gradient_boosting,R1_v63_regional,hist_gradient_boosting,test,0.94,0.9399999999999998,0.9401321073780287,2.782,0.021,0.069,22.75,135.0,,,,
+cnn1d_rawcycle,R4_rawcycle,cnn1d,test,0.9133333333333333,0.9133333333333333,0.9127134674161625,73.343,0.089,0.298,,,94341.0,0.9022,0.0083,majority vote over seeds; val-selected epochs then refit on full 700 train
+mfccDWT__extra_trees,R2_mfcc_dwt,extra_trees,test,0.8933333333333333,0.8933333333333333,0.8928570285290094,0.839,0.107,0.356,0.95,56.0,,,,
+mfccDWT__rbf_svm,R2_mfcc_dwt,rbf_svm,test,0.8766666666666667,0.8766666666666666,0.875674684021741,0.053,0.02,0.068,0.95,56.0,,,,
+mfccDWT__hist_gradient_boosting,R2_mfcc_dwt,hist_gradient_boosting,test,0.87,0.8700000000000001,0.8696845072924116,1.972,0.021,0.07,0.95,56.0,,,,
+mfccDWT__random_forest,R2_mfcc_dwt,random_forest,test,0.8666666666666667,0.8666666666666666,0.8651959717667885,1.018,0.096,0.32,0.95,56.0,,,,
+mfccDWT__knn_distance,R2_mfcc_dwt,knn_distance,test,0.85,0.85,0.8503985432133352,0.002,0.032,0.107,0.95,56.0,,,,
+cnn2d_melspec,R5_melspec,cnn2d,test,0.8166666666666667,0.8166666666666667,0.8133997981139689,200.06,0.254,0.846,,,93765.0,0.7878,0.0134,majority vote over seeds; val-selected epochs then refit on full 700 train
+mfccDWT__logistic_regression,R2_mfcc_dwt,logistic_regression,test,0.79,0.79,0.7879558825013371,0.038,0.001,0.003,0.95,56.0,,,,
+rqa__rbf_svm,R3_rqa,rbf_svm,test,0.78,0.78,0.7795423408151023,0.035,0.016,0.052,11.97,20.0,,,,
+rqa__extra_trees,R3_rqa,extra_trees,test,0.78,0.78,0.7787869495828305,0.881,0.117,0.389,11.97,20.0,,,,
+rqa__knn_distance,R3_rqa,knn_distance,test,0.7333333333333333,0.7333333333333334,0.7316265229578723,0.002,0.003,0.011,11.97,20.0,,,,
+rqa__logistic_regression,R3_rqa,logistic_regression,test,0.6566666666666666,0.6566666666666666,0.6492113150007887,0.023,0.001,0.002,11.97,20.0,,,,
+bigru_rawcycle,R4_rawcycle,bigru,test,0.6366666666666667,0.6366666666666667,0.63729925378367,351.143,0.315,1.049,,,101637.0,0.6433,0.0223,majority vote over seeds; val-selected epochs then refit on full 700 train

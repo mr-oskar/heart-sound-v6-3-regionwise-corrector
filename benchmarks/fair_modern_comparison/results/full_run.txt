@@ -1,0 +1,75 @@
+[1/6] shared extraction (clean, all 1000)...
+[2/6] R1 v6.3-regional x classifiers (full + 5-fold CV for ExtraTrees/SVM)...
+  v63reg__extra_trees                    test  acc=0.9700 f1=0.9699 fit=0.8s pred=0.10s
+  v63reg__hist_gradient_boosting         test  acc=0.9400 f1=0.9401 fit=2.8s pred=0.02s
+  v63reg__random_forest                  test  acc=0.9467 f1=0.9468 fit=1.1s pred=0.11s
+  v63reg__rbf_svm                        test  acc=0.9467 f1=0.9468 fit=0.0s pred=0.02s
+  v63reg__logistic_regression            test  acc=0.9533 f1=0.9537 fit=0.1s pred=0.00s
+  v63reg__knn_distance                   test  acc=0.9533 f1=0.9528 fit=0.0s pred=0.03s
+  v63reg__mlp                            test  acc=0.9667 f1=0.9667 fit=0.8s pred=0.00s
+[3/6] R2 MFCC+DWT x classifiers...
+  mfccDWT__extra_trees                   test  acc=0.8933 f1=0.8929 fit=0.8s pred=0.11s
+  mfccDWT__hist_gradient_boosting        test  acc=0.8700 f1=0.8697 fit=2.0s pred=0.02s
+  mfccDWT__random_forest                 test  acc=0.8667 f1=0.8652 fit=1.0s pred=0.10s
+  mfccDWT__rbf_svm                       test  acc=0.8767 f1=0.8757 fit=0.1s pred=0.02s
+  mfccDWT__logistic_regression           test  acc=0.7900 f1=0.7880 fit=0.0s pred=0.00s
+  mfccDWT__knn_distance                  test  acc=0.8500 f1=0.8504 fit=0.0s pred=0.03s
+[4/6] R3 RQA x classifiers...
+  rqa__knn_distance                      test  acc=0.7333 f1=0.7316 fit=0.0s pred=0.00s
+  rqa__rbf_svm                           test  acc=0.7800 f1=0.7795 fit=0.0s pred=0.02s
+  rqa__extra_trees                       test  acc=0.7800 f1=0.7788 fit=0.9s pred=0.12s
+  rqa__logistic_regression               test  acc=0.6567 f1=0.6492 fit=0.0s pred=0.00s
+[5/6] Deep models (epochs=50, seeds=[42, 43, 44])...
+  cnn1d_rawcycle seed=42 test acc=0.9133 f1=0.9129 fit=78.2s params=94341 best_ep=50
+  cnn1d_rawcycle seed=43 test acc=0.8933 f1=0.8925 fit=75.6s params=94341 best_ep=50
+  cnn1d_rawcycle seed=44 test acc=0.9000 f1=0.8988 fit=66.3s params=94341 best_ep=40
+  cnn1d_rawcycle                         test  acc=0.9133 f1=0.9127 fit=73.3s pred=0.09s
+  bigru_rawcycle seed=42 test acc=0.6367 f1=0.6391 fit=374.2s params=101637 best_ep=30
+  bigru_rawcycle seed=43 test acc=0.6733 f1=0.6686 fit=335.0s params=101637 best_ep=25
+  bigru_rawcycle seed=44 test acc=0.6200 f1=0.6232 fit=344.2s params=101637 best_ep=25
+  bigru_rawcycle                         test  acc=0.6367 f1=0.6373 fit=351.1s pred=0.31s
+  cnn2d_melspec seed=42 test acc=0.7800 f1=0.7814 fit=213.0s params=93765 best_ep=45
+  cnn2d_melspec seed=43 test acc=0.7767 f1=0.7739 fit=168.4s params=93765 best_ep=25
+  cnn2d_melspec seed=44 test acc=0.8067 f1=0.7991 fit=218.8s params=93765 best_ep=45
+  cnn2d_melspec                          test  acc=0.8167 f1=0.8134 fit=200.1s pred=0.25s
+[6/6] Noise robustness (clean train -> noisy test)...
+  noise headline refit done in 38.9s
+  noise v63reg__extra_trees SNR=clean acc=0.9700
+  noise mfccDWT__rbf_svm SNR=clean acc=0.8767
+  noise cnn1d_rawcycle SNR=clean acc=0.9133
+  noise v63reg__extra_trees SNR=20 acc=0.9600
+  noise mfccDWT__rbf_svm SNR=20 acc=0.8733
+  noise cnn1d_rawcycle SNR=20 acc=0.9133
+  noise v63reg__extra_trees SNR=10 acc=0.9433
+  noise mfccDWT__rbf_svm SNR=10 acc=0.8633
+  noise cnn1d_rawcycle SNR=10 acc=0.8833
+  noise v63reg__extra_trees SNR=5 acc=0.7567
+  noise mfccDWT__rbf_svm SNR=5 acc=0.8400
+  noise cnn1d_rawcycle SNR=5 acc=0.7000
+  noise v63reg__extra_trees SNR=0 acc=0.3667
+  noise mfccDWT__rbf_svm SNR=0 acc=0.6567
+  noise cnn1d_rawcycle SNR=0 acc=0.4700
+
+=== FAIR COMPARISON (test, sorted by Macro-F1) ===
+                         method  accuracy  balanced_accuracy  macro_f1
+            v63reg__extra_trees  0.970000           0.970000  0.969940
+                    v63reg__mlp  0.966667           0.966667  0.966742
+    v63reg__logistic_regression  0.953333           0.953333  0.953665
+           v63reg__knn_distance  0.953333           0.953333  0.952781
+          v63reg__random_forest  0.946667           0.946667  0.946772
+                v63reg__rbf_svm  0.946667           0.946667  0.946760
+ v63reg__hist_gradient_boosting  0.940000           0.940000  0.940132
+                 cnn1d_rawcycle  0.913333           0.913333  0.912713
+           mfccDWT__extra_trees  0.893333           0.893333  0.892857
+               mfccDWT__rbf_svm  0.876667           0.876667  0.875675
+mfccDWT__hist_gradient_boosting  0.870000           0.870000  0.869685
+         mfccDWT__random_forest  0.866667           0.866667  0.865196
+          mfccDWT__knn_distance  0.850000           0.850000  0.850399
+                  cnn2d_melspec  0.816667           0.816667  0.813400
+   mfccDWT__logistic_regression  0.790000           0.790000  0.787956
+                   rqa__rbf_svm  0.780000           0.780000  0.779542
+               rqa__extra_trees  0.780000           0.780000  0.778787
+              rqa__knn_distance  0.733333           0.733333  0.731627
+       rqa__logistic_regression  0.656667           0.656667  0.649211
+                 bigru_rawcycle  0.636667           0.636667  0.637299
+total 2451.72s  saved to /home/ubuntu/projects/heart-sound-v6-3-regionwise-corrector/benchmarks/fair_modern_comparison/results

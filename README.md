@@ -82,6 +82,10 @@ requirements.txt
 
 البيانات من مشروع Yaseen الأصلي: 1,000 تسجيل WAV (200 لكل فئة) بمعدل 8 kHz، موزعة في خمسة أرشيفات RAR داخل `data/archives/`. المرجع: Yaseen, Son & Kwon, *Applied Sciences* 2018, 8(12), 2344 — [المستودع الأصلي](https://github.com/yaseen21khan/Classification-of-Heart-Sound-Signal-Using-Multiple-Features-) و[الورقة](https://www.mdpi.com/2076-3417/8/12/2344). يُرجى احترام شروط النشر وإعادة التوزيع الخاصة بالمصدر الأصلي قبل إعادة استخدام البيانات. المستودع المصدر لهذا العمل: [oskar-77/heart-sound-signal-extraction-adam-v2-research-docs](https://github.com/oskar-77/heart-sound-signal-extraction-adam-v2-research-docs) (دون ترخيص معلن؛ راجع المصدر قبل إعادة الاستخدام التجاري).
 
+## مقارنة عادلة موحّدة مع الخوارزميات الحديثة
+
+أُضيفت وحدة `benchmarks/fair_modern_comparison/` تنفّذ مقارنة عادلة واحدة تحت بروتوكول موحّد (نفس التقسيم 700/300 والتنظيف الأولي ومستويات الضوضاء والتكرارات والمقاييس والتكلفة ومنع التسرب) بتصميم عاملي (تمثيل × مصنف) يفصل أثر التمثيل عن أثر المصنف، وتشمل v6.3 وMFCC+DWT وRQA و1D-CNN و2D-CNN وBiGRU. النتيجة: v6.3+ExtraTrees تتصدر بـ97.00%، وأقوى منافس حديث 1D-CNN بـ91.33%، بينما MFCC+DWT الأكثر متانة تحت ضوضاء قوية. التفاصيل في [تقرير المقارنة العادلة](benchmarks/fair_modern_comparison/FAIR_COMPARISON_REPORT_AR.md).
+
 ## القراءة المقترحة
 
 1. [البحث العربي الموحد](docs/research_ar/unified_arabic_research_paper.md) — المنهجية والمعادلات والنتائج والقيود في صفحة واحدة.
