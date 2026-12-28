@@ -1,0 +1,80 @@
+{
+  "version": "tier-a-approved-1.0",
+  "definition": "استخراج FFT + قوالب float32 (حساب float64) + ExtraTrees-500 مدمج NPZ؛ مطابق عدديًا للنسخة الأصلية v6.3",
+  "protocol": {
+    "split": "stratified 700/300 seed42",
+    "tighten": 0.7,
+    "boost": 1.5,
+    "training_data": "clean only; prototypes/calibration fit on train only"
+  },
+  "metrics_test300": {
+    "accuracy": 0.97,
+    "balanced_accuracy": 0.97,
+    "macro_f1": 0.969939555209379,
+    "per_class_recall": {
+      "AS": 1.0,
+      "MR": 0.9333333333333333,
+      "MS": 0.9666666666666667,
+      "MVP": 0.95,
+      "N": 1.0
+    },
+    "confusion_matrix": [
+      [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        56,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        58,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        57,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        60
+      ]
+    ],
+    "sklearn_accuracy": 0.97,
+    "compact_agreement_with_sklearn": 1.0
+  },
+  "reload_agreement": 1.0,
+  "model_file": "/home/ubuntu/projects/heart-sound-v6-3-regionwise-corrector/tier_a_approved/model/tier_a_model.npz",
+  "model_size_MB": 1.3379,
+  "latency_single_thread": {
+    "end_to_end_median_ms": 33.72,
+    "end_to_end_p95_ms": 41.16,
+    "classifier_single_median_ms": 6.855
+  },
+  "comparison_approved_original": {
+    "accuracy": 0.97,
+    "size_MB": 14.62,
+    "e2e_median_ms": 138.9
+  },
+  "total_seconds": 21.5,
+  "software": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.5.5",
+    "sklearn_train_only": "1.10.0"
+  }
+}
