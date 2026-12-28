@@ -1,0 +1,227 @@
+{
+  "baseline_approved": {
+    "test_accuracy": 0.97,
+    "total_MB": 14.62,
+    "e2e_median_ms": 138.9,
+    "clf_single_ms": 38.6
+  },
+  "vectorized_scoring": {
+    "max_abs_diff": 3.3306690738754696e-16,
+    "loop_ms_per_record": 14.15,
+    "vectorized_ms_per_record": 10.02,
+    "speedup_x": 1.41
+  },
+  "compact_export_fastFFT_f32ds1": {
+    "ET50": {
+      "agreement": 1.0,
+      "npz_MB": 0.3259,
+      "npz_compressed_MB": 0.0844,
+      "joblib_MB": 1.3069,
+      "compact_single_ms": 0.663
+    },
+    "ET100": {
+      "agreement": 1.0,
+      "npz_MB": 0.6524,
+      "npz_compressed_MB": 0.1641,
+      "joblib_MB": 2.6162,
+      "compact_single_ms": 1.301
+    },
+    "ET500": {
+      "agreement": 1.0,
+      "npz_MB": 3.2778,
+      "npz_compressed_MB": 0.8034,
+      "joblib_MB": 13.1407,
+      "compact_single_ms": 7.157
+    }
+  },
+  "tiers": {
+    "A_accuracy_preserving_ET500_compact": {
+      "extraction": "fastFFT",
+      "proto_variant": "f32_ds1_ch6",
+      "classifier": "ET500",
+      "mode": "compact",
+      "test_accuracy": 0.97,
+      "cv_accuracy": 0.9571,
+      "total_MB": 1.5407,
+      "clf_single_ms": 6.755,
+      "est_e2e_ms": 36.7,
+      "extract_ms": 12.9,
+      "score_ms": 17.04
+    },
+    "A2_ET50_compact": {
+      "extraction": "fastFFT",
+      "proto_variant": "f32_ds1_ch6",
+      "classifier": "ET50",
+      "mode": "compact",
+      "test_accuracy": 0.9733333333333334,
+      "cv_accuracy": 0.9629,
+      "total_MB": 0.8217,
+      "clf_single_ms": 0.682,
+      "est_e2e_ms": 30.62,
+      "extract_ms": 12.9,
+      "score_ms": 17.04
+    },
+    "B_balanced_ET100": {
+      "extraction": "fastFFT",
+      "proto_variant": "f32_ds2_ch0125",
+      "classifier": "ET100",
+      "mode": "joblib",
+      "test_accuracy": 0.9633333333333334,
+      "cv_accuracy": 0.9586,
+      "total_MB": 2.8987,
+      "clf_single_ms": 7.089,
+      "est_e2e_ms": 34.85,
+      "extract_ms": 12.9,
+      "score_ms": 14.86
+    },
+    "C_minimal_MLP64": {
+      "extraction": "fastFFT",
+      "proto_variant": "f32_ds2_ch015",
+      "classifier": "MLP64",
+      "mode": "joblib",
+      "test_accuracy": 0.96,
+      "cv_accuracy": 0.9586,
+      "total_MB": 0.493,
+      "clf_single_ms": 0.429,
+      "est_e2e_ms": 27.64,
+      "extract_ms": 12.9,
+      "score_ms": 14.31
+    },
+    "C2_minimal_LogReg": {
+      "extraction": "fastFFT",
+      "proto_variant": "f32_ds2_ch015",
+      "classifier": "LogReg",
+      "mode": "joblib",
+      "test_accuracy": 0.9366666666666666,
+      "cv_accuracy": 0.9386,
+      "total_MB": 0.1944,
+      "clf_single_ms": 0.341,
+      "est_e2e_ms": 27.55,
+      "extract_ms": 12.9,
+      "score_ms": 14.31
+    }
+  },
+  "best_by_cv": [
+    {
+      "extraction": "orig",
+      "proto_variant": "f64_ds1_ch6",
+      "classifier": "MLP64",
+      "accuracy": 0.9633333333333334,
+      "balanced_accuracy": 0.9633333333333333,
+      "macro_f1": 0.9634335213698761,
+      "cv_accuracy": 0.9671,
+      "cv_std": 0.0147,
+      "proto_MB": 1.4746,
+      "clf_MB": 0.3083,
+      "total_MB": 1.7828,
+      "score_ms_per_record": 15.95,
+      "score_s_1000": 13.7
+    },
+    {
+      "extraction": "orig",
+      "proto_variant": "f32_ds1_ch6",
+      "classifier": "MLP64",
+      "accuracy": 0.9633333333333334,
+      "balanced_accuracy": 0.9633333333333333,
+      "macro_f1": 0.9634335213698761,
+      "cv_accuracy": 0.9671,
+      "cv_std": 0.0147,
+      "proto_MB": 0.7373,
+      "clf_MB": 0.3083,
+      "total_MB": 1.0455,
+      "score_ms_per_record": 16.2,
+      "score_s_1000": 14.1
+    },
+    {
+      "extraction": "fastFFT",
+      "proto_variant": "f64_ds1_ch6",
+      "classifier": "MLP64",
+      "accuracy": 0.9633333333333334,
+      "balanced_accuracy": 0.9633333333333333,
+      "macro_f1": 0.9634335213698761,
+      "cv_accuracy": 0.9671,
+      "cv_std": 0.0147,
+      "proto_MB": 1.4746,
+      "clf_MB": 0.3083,
+      "total_MB": 1.7828,
+      "score_ms_per_record": 16.35,
+      "score_s_1000": 14.2
+    },
+    {
+      "extraction": "fastFFT",
+      "proto_variant": "f32_ds1_ch6",
+      "classifier": "MLP64",
+      "accuracy": 0.9633333333333334,
+      "balanced_accuracy": 0.9633333333333333,
+      "macro_f1": 0.9634335213698761,
+      "cv_accuracy": 0.9671,
+      "cv_std": 0.0147,
+      "proto_MB": 0.7373,
+      "clf_MB": 0.3083,
+      "total_MB": 1.0455,
+      "score_ms_per_record": 17.04,
+      "score_s_1000": 14.2
+    },
+    {
+      "extraction": "orig",
+      "proto_variant": "f64_ds1_ch6",
+      "classifier": "ET100",
+      "accuracy": 0.96,
+      "balanced_accuracy": 0.96,
+      "macro_f1": 0.959908276005837,
+      "cv_accuracy": 0.9643,
+      "cv_std": 0.0128,
+      "proto_MB": 1.4746,
+      "clf_MB": 2.6162,
+      "total_MB": 4.0908,
+      "score_ms_per_record": 15.95,
+      "score_s_1000": 13.7
+    },
+    {
+      "extraction": "orig",
+      "proto_variant": "f32_ds1_ch6",
+      "classifier": "ET100",
+      "accuracy": 0.96,
+      "balanced_accuracy": 0.96,
+      "macro_f1": 0.959908276005837,
+      "cv_accuracy": 0.9643,
+      "cv_std": 0.0128,
+      "proto_MB": 0.7373,
+      "clf_MB": 2.6162,
+      "total_MB": 3.3535,
+      "score_ms_per_record": 16.2,
+      "score_s_1000": 14.1
+    },
+    {
+      "extraction": "fastFFT",
+      "proto_variant": "f64_ds1_ch6",
+      "classifier": "ET100",
+      "accuracy": 0.96,
+      "balanced_accuracy": 0.96,
+      "macro_f1": 0.959908276005837,
+      "cv_accuracy": 0.9643,
+      "cv_std": 0.0128,
+      "proto_MB": 1.4746,
+      "clf_MB": 2.6162,
+      "total_MB": 4.0908,
+      "score_ms_per_record": 16.35,
+      "score_s_1000": 14.2
+    },
+    {
+      "extraction": "fastFFT",
+      "proto_variant": "f32_ds1_ch6",
+      "classifier": "ET100",
+      "accuracy": 0.96,
+      "balanced_accuracy": 0.96,
+      "macro_f1": 0.959908276005837,
+      "cv_accuracy": 0.9643,
+      "cv_std": 0.0128,
+      "proto_MB": 0.7373,
+      "clf_MB": 2.6162,
+      "total_MB": 3.3535,
+      "score_ms_per_record": 17.04,
+      "score_s_1000": 14.2
+    }
+  ],
+  "note": "CV here is classifier-level CV on features from full-train prototypes (same protocol as classifier grid); test accuracy is held-out 300."
+}

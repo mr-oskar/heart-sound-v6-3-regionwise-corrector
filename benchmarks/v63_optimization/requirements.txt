@@ -1,0 +1,6 @@
+# v63 optimization module — install from repo root requirements first:
+#   pip install -r requirements.txt
+# No extra dependencies beyond the root requirements (numpy/scipy/sklearn/pandas).
+# Optional (not required; ONNX path is skipped gracefully without it):
+#   pip install onnxruntime skl2onnx
+-r ../../requirements.txt
