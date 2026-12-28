@@ -15,6 +15,10 @@
 
 تركيبة موصى بها حافظة للدقة: استخراج FFT + قوالب float32 + ET500 مدمج = **97.00%** بحجم **1.54MB** وزمن كلي مقدّر **~36.7ms/سجل** (مقابل 14.62MB و138.9ms للمعتمدة).
 
+## متانة الضوضاء (A2 مقابل الأصلية)
+
+اختُبرت الطبقة A2 عند clean/20/10/5/0 dB بنفس بروتوكول المقارنة العادلة: **A (ET500 مضغوط) متطابقة مع الأصلية عند كل المستويات (اتفاق 100%)**، بينما تخسر A2 ‏(ET50) ‎−1.67‎ نقطة عند 5 dB و‎−3.67‎ نقطة عند 0 dB؛ وET100 شبه بلا خسارة. التفاصيل في [تقرير متانة الضوضاء](NOISE_A2_REPORT_AR.md).
+
 ## التشغيل
 
 ```bash
@@ -22,17 +26,21 @@ pip install -r requirements.txt
 bash scripts/extract_dataset.sh
 python benchmarks/v63_optimization/run_optimization.py   # تجارب الاستخراج والتقييم والقوالب والمصنفات والتصدير
 python benchmarks/v63_optimization/run_pareto.py          # 72 تركيبة كاملة (استخراج × قوالب × مصنف)
+python benchmarks/v63_optimization/run_noise_a2.py        # متانة الضوضاء: الأصلية مقابل A2 (+ ضابطا A وET100)
 ```
 
 ## الملفات
 
 - [التقرير العربي الكامل](OPTIMIZATION_REPORT_AR.md) — المنهجية والجداول والطبقات الموصى بها والقيود
+- [تقرير متانة الضوضاء A2](NOISE_A2_REPORT_AR.md) — مقارنة clean/20/10/5/0 dB مع اتفاق التنبؤات وحساسية الفئات
 - `run_optimization.py` — سكربت التجارب المنفردة (أ–هـ) مع فحوص التكافؤ
 - `run_pareto.py` — سكربت التركيبات الكاملة وقياس التقييم المتجهي والتصدير المدمج
+- `run_noise_a2.py` — سكربت اختبار متانة الضوضاء (أربعة نماذج × خمسة مستويات)
 - `results/optimization_summary.json` — الأرقام الكاملة للتجارب المنفردة
 - `results/pareto_summary.json` + `results/pareto_combinations.csv` — التركيبات والطبقات
 - `results/classifier_grid.csv` — شبكة 22 مصنّفًا
 - `results/prototype_variants.csv` — متغيرات ضغط القوالب الأحد عشر
-- `results/fig_extraction_speedup.png`، `fig_classifier_tradeoff.png`، `fig_prototype_variants.png` — المخططات
+- `results/noise_a2_metrics.csv` + `results/noise_a2_summary.json` — نتائج الضوضاء الكاملة
+- `results/fig_extraction_speedup.png`، `fig_classifier_tradeoff.png`، `fig_prototype_variants.png`، `fig_pareto.png`، `fig_noise_a2.png` — المخططات
 
-> تنبيه: القياسات محاكاة خيط واحد على ARM64 خادم، لا عتاد حافة فيزيائي. فروق الدقة ≤1% على 300 سجل بذرة واحدة غير حاسمة؛ التوصيات مبنية على CV والتكافؤات المثبتة والحجم/الزمن المقاسين، ويجب إعادة قياس متانة الضوضاء قبل اعتماد أي ضغط للنشر.
+> تنبيه: القياسات محاكاة خيط واحد على ARM64 خادم، لا عتاد حافة فيزيائي. فروق الدقة ≤1% على 300 سجل بذرة واحدة غير حاسمة منفردة؛ التوصيات مبنية على CV والتكافؤات المثبتة والحجم/الزمن المقاسين ومتانة الضوضاء المقاسة للأصلية وA وET100 وA2.
