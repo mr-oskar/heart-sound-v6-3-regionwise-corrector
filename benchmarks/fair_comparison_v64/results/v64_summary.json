@@ -1,0 +1,113 @@
+{
+  "version": "v6.4 = الطبقة A المعتمدة (tier_a_approved)",
+  "protocol": "نفس البروتوكول الموحد حرفيًا: تقسيم stratified 700/300 seed42، نفس الاستخراج المشترك، ضوضاء بيضاء عند 20/10/5/0 dB على الاختبار فقط، نماذج مدربة على النظيف فقط، نفس المقاييس، منع تسرب كامل (قوالب/معايرة من التدريب فقط)",
+  "data_reuse_transparency": "أرقام المنافسين وصفوف التمثيل v6.3 مأخوذة من المقارنة العادلة السابقة (benchmarks/fair_modern_comparison) لتماثل البروتوكول؛ صف v6.4 وقياساته (حجم/زمن) مقاسة فعليًا في tier_a_approved؛ فواصل الثقة محسوبة هنا بـbootstrap من ملفات التنبؤ المحفوظة (4000 إعادة معاينة)",
+  "v64_metrics": {
+    "accuracy": 0.97,
+    "balanced_accuracy": 0.97,
+    "macro_f1": 0.969939555209379,
+    "per_class_recall": {
+      "AS": 1.0,
+      "MR": 0.9333333333,
+      "MS": 0.9666666667,
+      "MVP": 0.95,
+      "N": 1.0
+    },
+    "confusion_matrix": [
+      [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        56,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        58,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        57,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        60
+      ]
+    ],
+    "size_MB": 1.3379,
+    "e2e_median_ms": 33.72,
+    "clf_single_median_ms": 6.855
+  },
+  "v64_ci95_accuracy": [
+    0.95,
+    0.9866666666666667
+  ],
+  "ranking_top5": [
+    {
+      "ar_name": "v6.3 إقليمي × ExtraTrees (الأصلية)",
+      "accuracy": 0.97
+    },
+    {
+      "ar_name": "v6.4 الطبقة A × ExtraTrees (المعتمدة)",
+      "accuracy": 0.97
+    },
+    {
+      "ar_name": "v6.3 إقليمي × MLP",
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "ar_name": "v6.3 إقليمي × Logistic",
+      "accuracy": 0.9533333333333334
+    },
+    {
+      "ar_name": "v6.3 إقليمي × KNN",
+      "accuracy": 0.9533333333333334
+    }
+  ],
+  "pairwise_vs_strongest_competitor": [
+    {
+      "competitor": "cnn1d_rawcycle",
+      "ar_name": "1D-CNN الدورة الخام",
+      "v64_accuracy": 0.97,
+      "competitor_accuracy": 0.9133333333333333,
+      "diff_pp": 5.666666666666664,
+      "diff_ci95_low_pp": 2.3333333333333317,
+      "diff_ci95_high_pp": 9.333333333333327
+    }
+  ],
+  "noise_v64": {
+    "clean": 0.97,
+    "20": 0.96,
+    "10": 0.9433333333,
+    "5": 0.7566666667,
+    "0": 0.3666666667
+  },
+  "sizes_MB": {
+    "v6.3 الأصلية (prototypes+ExtraTrees joblib)": 14.622,
+    "v6.4 الطبقة A (NPZ مدمج)": 1.3379,
+    "1D-CNN FP32": 0.386,
+    "1D-CNN INT8": 0.385,
+    "2D-CNN FP32": 0.37506,
+    "BiGRU FP32": 0.406548
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

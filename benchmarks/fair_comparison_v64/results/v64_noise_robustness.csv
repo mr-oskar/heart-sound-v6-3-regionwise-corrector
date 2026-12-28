@@ -1,0 +1,21 @@
+method,ar_name,snr_db,accuracy
+v6.4-tierA__extra_trees,v6.4 الطبقة A × ExtraTrees,clean,0.97
+v6.4-tierA__extra_trees,v6.4 الطبقة A × ExtraTrees,20,0.96
+v6.4-tierA__extra_trees,v6.4 الطبقة A × ExtraTrees,10,0.9433333333
+v6.4-tierA__extra_trees,v6.4 الطبقة A × ExtraTrees,5,0.7566666667
+v6.4-tierA__extra_trees,v6.4 الطبقة A × ExtraTrees,0,0.3666666667
+v63reg__extra_trees,v6.3 الأصلية × ExtraTrees,clean,0.97
+v63reg__extra_trees,v6.3 الأصلية × ExtraTrees,20,0.96
+v63reg__extra_trees,v6.3 الأصلية × ExtraTrees,10,0.9433333333333334
+v63reg__extra_trees,v6.3 الأصلية × ExtraTrees,5,0.7566666666666667
+v63reg__extra_trees,v6.3 الأصلية × ExtraTrees,0,0.36666666666666664
+mfccDWT__rbf_svm,MFCC+DWT × RBF-SVM,clean,0.8766666666666667
+mfccDWT__rbf_svm,MFCC+DWT × RBF-SVM,20,0.8733333333333333
+mfccDWT__rbf_svm,MFCC+DWT × RBF-SVM,10,0.8633333333333333
+mfccDWT__rbf_svm,MFCC+DWT × RBF-SVM,5,0.84
+mfccDWT__rbf_svm,MFCC+DWT × RBF-SVM,0,0.6566666666666666
+cnn1d_rawcycle,1D-CNN,clean,0.9133333333333333
+cnn1d_rawcycle,1D-CNN,20,0.9133333333333333
+cnn1d_rawcycle,1D-CNN,10,0.8833333333333333
+cnn1d_rawcycle,1D-CNN,5,0.7
+cnn1d_rawcycle,1D-CNN,0,0.47
