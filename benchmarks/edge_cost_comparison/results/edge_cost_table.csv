@@ -1,0 +1,4 @@
+model,accuracy,size_MB,params_or_trees,e2e_median_ms,clf_single_median_ms
+v6.3 (prototypes+ExtraTrees),0.97,14.622,500 trees / 15 protos,138.9184024997121,38.60201700035759
+1D-CNN FP32,0.9133333333333333,0.386,94341 params,80.2720454998962,1.87313299966263
+1D-CNN INT8 quantized,0.9133333333333333,0.385,94341 params (int8),,2.047647000381403

@@ -1,0 +1,6 @@
+# Edge cost module — install from repo root requirements first, then:
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
+# pip install PyWavelets
+-r ../../requirements.txt
+PyWavelets>=1.4
+# torch (CPU) installed separately via the PyTorch CPU index above

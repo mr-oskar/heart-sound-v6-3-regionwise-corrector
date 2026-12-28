@@ -1,0 +1,124 @@
+{
+  "protocol": {
+    "split": "stratified 700 train / 300 test, seed 42 (identical to fair comparison)",
+    "shared_preprocessing": "run_v6_1_aligned_prototypes.extract (same cycles for both models)",
+    "edge_profile": "single CPU thread (torch threads=1, ExtraTrees n_jobs=1); host is 6-core ARM64 CPU — a thread-count simulation, NOT physical edge hardware",
+    "cnn_training": "val-selected epochs (best_epoch=50 of 50) then refit on full 700 train, seed 42, mild augmentation as in fair comparison",
+    "v63_setting": "tighten=0.7, continuity_boost=1.5, ExtraTrees 500 trees",
+    "latency_reps": 30
+  },
+  "accuracy_test": {
+    "v63_extratrees": 0.97,
+    "cnn1d_fp32": 0.9133333333333333,
+    "cnn1d_int8_quantized": 0.9133333333333333
+  },
+  "training_seconds": {
+    "v63_prototypes_plus_fit": 23.69,
+    "cnn1d_valselect_plus_refit": 77.66
+  },
+  "model_sizes": {
+    "v63_prototypes_joblib_bytes": 1479250,
+    "v63_calibration_joblib_bytes": 1907,
+    "v63_extratrees_joblib_bytes": 13140657,
+    "v63_extratrees_pickle_bytes": 13082547,
+    "v63_prototype_arrays": 60,
+    "v63_prototype_floats": 184320,
+    "v63_prototype_float64_MB": 1.475,
+    "v63_prototype_float32_MB": 0.737,
+    "v63_n_prototypes": 15,
+    "v63_n_features": 135,
+    "v63_n_trees": 500,
+    "cnn1d_state_dict_fp32_bytes": 385950,
+    "cnn1d_state_dict_fp16_bytes": 196382,
+    "cnn1d_quantized_int8_bytes": 385112,
+    "cnn1d_n_params": 94341,
+    "cnn1d_fp32_param_MB": 0.377,
+    "cnn1d_fp16_param_MB": 0.189,
+    "cnn1d_int8_param_MB": 0.094
+  },
+  "latency_single_thread": {
+    "v63_classifier_batch300_ms_per_record": 0.1946,
+    "cnn1d_batch300_ms_per_record": 0.3394,
+    "cnn1d_int8_batch300_ms_per_record": 0.3357,
+    "cnn1d_int8_accuracy": 0.9133333333333333,
+    "shared_extraction_ms_per_record": {
+      "mean": 78.7705328665955,
+      "median": 79.08740950051651,
+      "p95": 92.93585764976342,
+      "min": 65.00030400002288,
+      "std": 9.492828065150874,
+      "n": 60
+    },
+    "v63_end_to_end_ms_per_record": {
+      "mean": 140.37634596666066,
+      "median": 138.9184024997121,
+      "p95": 154.14727924990072,
+      "min": 124.30547399981151,
+      "std": 11.465294067767537,
+      "n": 60
+    },
+    "cnn1d_end_to_end_ms_per_record": {
+      "mean": 80.63797618336442,
+      "median": 80.2720454998962,
+      "p95": 95.25674810001873,
+      "min": 66.39783199989324,
+      "std": 10.112099061149786,
+      "n": 60
+    },
+    "v63_end_to_end_repeated": {
+      "mean": 139.67793879168462,
+      "median": 136.6935504997855,
+      "p95": 173.25725065006736,
+      "min": 121.8595969994567,
+      "std": 15.861126637595433,
+      "n": 600
+    },
+    "cnn1d_end_to_end_repeated": {
+      "mean": 80.20341574335816,
+      "median": 78.55410450019917,
+      "p95": 106.69252570014578,
+      "min": 65.19025900070119,
+      "std": 12.891172213231446,
+      "n": 600
+    },
+    "v63_classifier_single_ms": {
+      "mean": 38.63448401672637,
+      "median": 38.60201700035759,
+      "p95": 38.920826399680664,
+      "min": 38.28305000024557,
+      "std": 0.17401796840661551,
+      "n": 60
+    },
+    "cnn1d_classifier_single_ms": {
+      "mean": 1.8939626666603242,
+      "median": 1.87313299966263,
+      "p95": 2.0067574003405753,
+      "min": 1.792613000361598,
+      "std": 0.08290439887690179,
+      "n": 60
+    },
+    "cnn1d_int8_classifier_single_ms": {
+      "mean": 2.1245534166458433,
+      "median": 2.047647000381403,
+      "p95": 2.1684883000943955,
+      "min": 1.971816999684961,
+      "std": 0.4992925839677626,
+      "n": 60
+    },
+    "v63_records_per_sec_e2e": 7.2,
+    "cnn1d_records_per_sec_e2e": 12.46
+  },
+  "resource_usage": {
+    "max_rss_mb": 652.93
+  },
+  "total_seconds": 335.63,
+  "software": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "torch": "2.16.0+cpu",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "cpu_count": 6
+}

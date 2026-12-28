@@ -1,0 +1,50 @@
+[1/5] shared extraction + split (700/300, seed 42)...
+[2/5] training v6.3 prototypes + ExtraTrees...
+[3/5] training 1D-CNN (epochs<=50, seed 42)...
+[4/5] measuring serialized sizes...
+[5/5] latency under single-thread edge profile...
+{
+  "accuracy": {
+    "v63_extratrees": 0.97,
+    "cnn1d_fp32": 0.9133333333333333,
+    "cnn1d_int8_quantized": 0.9133333333333333
+  },
+  "sizes": {
+    "v63_prototypes_joblib_bytes": 1479250,
+    "v63_calibration_joblib_bytes": 1907,
+    "v63_extratrees_joblib_bytes": 13140657,
+    "v63_extratrees_pickle_bytes": 13082547,
+    "v63_prototype_arrays": 60,
+    "v63_prototype_floats": 184320,
+    "v63_prototype_float64_MB": 1.475,
+    "v63_prototype_float32_MB": 0.737,
+    "v63_n_prototypes": 15,
+    "v63_n_features": 135,
+    "v63_n_trees": 500,
+    "cnn1d_state_dict_fp32_bytes": 385950,
+    "cnn1d_state_dict_fp16_bytes": 196382,
+    "cnn1d_quantized_int8_bytes": 385112,
+    "cnn1d_n_params": 94341,
+    "cnn1d_fp32_param_MB": 0.377,
+    "cnn1d_fp16_param_MB": 0.189,
+    "cnn1d_int8_param_MB": 0.094
+  },
+  "latency_keys": [
+    "v63_classifier_batch300_ms_per_record",
+    "cnn1d_batch300_ms_per_record",
+    "cnn1d_int8_batch300_ms_per_record",
+    "cnn1d_int8_accuracy",
+    "shared_extraction_ms_per_record",
+    "v63_end_to_end_ms_per_record",
+    "cnn1d_end_to_end_ms_per_record",
+    "v63_end_to_end_repeated",
+    "cnn1d_end_to_end_repeated",
+    "v63_classifier_single_ms",
+    "cnn1d_classifier_single_ms",
+    "cnn1d_int8_classifier_single_ms",
+    "v63_records_per_sec_e2e",
+    "cnn1d_records_per_sec_e2e"
+  ]
+}
+v63 e2e median 138.9ms | cnn e2e median 80.3ms | shared extract median 79.1ms
+saved to /home/ubuntu/projects/heart-sound-v6-3-regionwise-corrector/benchmarks/edge_cost_comparison/results
